@@ -1,18 +1,45 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Header from "../common/Header";
 import ProductCard from "../common/ProductCard";
+import { GetproductList } from "../../api/product";
 
-export default function Home() {
+function Home() {
+  const [products, setProducts] = useState();
+
+  const productList = async () => {
+    try {
+      const data = await GetproductList();
+      if (data) {
+        setProducts(data);
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  useEffect(() => {
+    productList();
+  }, []);
+
+  console.log(products);
+
   const productdata = {
-    name: "Apple Watch Series 7 GPS, Aluminium Case, Starlight Sport",
-    price: 399,
-    rating: 4.8,
-    image:
-      "https://cdn2.blanxer.com/category_image/682feff88c633f25b4c7ce32/683095a28c633f25b4cca3a7.webp",
+    name: "Iphone 16 pro max",
+    desc: "This is the best smart phone",
+    price: 1050,
+    img: "https://media.gadgetbytenepal.com/2025/09/iPhone-17-Pro-Max-Cosmic-Orange.jpg",
   };
 
   return (
-    <div className="mt-20 px-10">
-      <ProductCard data={productdata} />
-    </div>
+    <>
+      <div className="mt-20">
+        <div>
+          <ProductCard data={productdata} />
+          <p>hello world</p>
+        </div>
+      </div>
+    </>
   );
 }
+
+export default Home;
