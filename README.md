@@ -18,4 +18,4 @@ A responsive eCommerce web application that allows users to browse products, add
 git clone https://github.com/yourusername/ecommerce.git
 cd ecommerce
 npm install
-npm sta
+npm start
